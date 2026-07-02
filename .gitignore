@@ -1,0 +1,20 @@
+# Go 编译产物
+basic-client/basic-client
+configmap-controller/configmap-controller
+pod-label-controller/pod-label-controller
+informer-demo/01_basic_informer/01_basic_informer
+informer-demo/02_lister_cache/02_lister_cache
+informer-demo/03_gpu_collector/03_gpu_collector
+context-demo/context-demo
+kafka-demo/kafka-demo
+
+# 根目录历史编译产物
+/01_basic_informer
+/02_lister_cache
+/03_gpu_collector
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

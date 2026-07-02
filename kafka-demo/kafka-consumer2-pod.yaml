@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: kafka-consumer2
+  namespace: kafka
+spec:
+  nodeName: 172.16.12.198
+  containers:
+    - name: kafka-consumer2
+      image: ve1-gz-test-cn-guangzhou.cr.volces.com/test/kafka-demo:latest
+      imagePullPolicy: Never
+      args: ["consumer"]
+  tolerations:
+    - key: "ve1"
+      operator: "Equal"
+      value: "kafka"
+      effect: "NoSchedule"
+  restartPolicy: Never
