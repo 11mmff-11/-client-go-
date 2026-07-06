@@ -1,6 +1,6 @@
 // 示例3: GPU 节点状态采集器（接近实际任务）
 // 目标: Informer 监听事件 + Lister 定时读缓存 + 计算 GPU allocated
-// 这就是你计划里"用 client-go 写一个 GPU 节点状态采集器"的骨架
+// 用 client-go 写一个 GPU 节点状态采集器"的骨架
 package main
 
 import (
