@@ -16,7 +16,7 @@ import (
 )
 
 func main() {
-	// ========== 第一步: 和你之前写的一样，创建 clientset ==========
+	// ========== 第一步: 创建 clientset ==========
 	home, _ := os.UserHomeDir()
 	config, err := clientcmd.BuildConfigFromFlags("", filepath.Join(home, ".kube", "config"))
 	if err != nil {
