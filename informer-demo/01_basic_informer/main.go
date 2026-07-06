@@ -41,7 +41,7 @@ func main() {
 	nodeInformer := factory.Core().V1().Nodes().Informer()
 
 	// ========== 第四步: 注册事件回调 ==========
-	// 这就是你写业务逻辑的地方
+	// 写业务逻辑
 	nodeInformer.AddEventHandler(cache.ResourceEventHandlerFuncs{
 		// 新节点加入集群（或 Informer 首次启动 List 到的每个节点）
 		AddFunc: func(obj interface{}) {
@@ -70,13 +70,12 @@ func main() {
 	factory.Start(stopCh)
 
 	// 等待首次 List 完成，缓存同步好了才能用
-	// 如果这步没过，说明集群连不上
+	
 	fmt.Println("等待缓存同步...")
 	factory.WaitForCacheSync(stopCh)
 	fmt.Println("缓存同步完成，开始监听事件...")
 
 	// 阻塞主 goroutine，持续监听
-	// 你会看到: 启动时打印一波 [ADD]（List 到的所有节点）
 	// 之后每 30 秒打印 [UPDATE]（Resync）
 	// 如果有节点真的变了，也会触发 [UPDATE]
 	select {}
